@@ -214,5 +214,41 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "cida",
+    "platform": "web",
+    "profile": "Cliente, 63 anos, aposentada em Santos. Usa um Android simples, lê devagar, tem medo de errar e de golpe. A máquina de lavar parou de centrifugar.",
+    "goal": "Entender se a SOS conserta a lavadora dela, quanto custa a visita e como pedir um técnico, chegando até o último passo antes de enviar o pedido.",
+    "locale": "pt-BR",
+    "geo": [-23.9608, -46.3336],
+    "device": {"name": "Galaxy S9+, Chrome (Chromium)", "emulate": "Galaxy S9+", "theme": "light"}
+  },
+  {
+    "id": "bruno",
+    "platform": "web",
+    "profile": "Cliente, 29 anos, impaciente, usa iPhone pequeno em modo escuro e toca no primeiro botão que parece clicável. A secadora dele está fazendo barulho.",
+    "goal": "Abrir o app do cliente, entender como entrar e pedir atendimento o mais rápido possível, e dizer o que o atrasou.",
+    "locale": "pt-BR",
+    "geo": [-23.9608, -46.3336],
+    "device": {"name": "iPhone SE, Safari (WebKit)", "emulate": "iPhone SE", "theme": "dark"}
+  },
+  {
+    "id": "edson",
+    "platform": "web",
+    "profile": "Técnico de máquinas, 41 anos, trabalha na rua sob sol forte (contraste aumentado), quer receber chamados pela SOS.",
+    "goal": "Descobrir como se cadastrar como técnico, o que é exigido e como funciona o recebimento, e explorar a tela de entrada do app do técnico.",
+    "locale": "pt-BR",
+    "geo": [-23.9608, -46.3336],
+    "device": {"name": "Pixel 7, Chrome (Chromium)", "emulate": "Pixel 7", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "carla",
+    "platform": "web",
+    "profile": "Cliente, 47 anos, professora, enxerga mal de perto e fica enjoada com telas que se mexem (movimento reduzido). Desconfiada, lê tudo antes de decidir.",
+    "goal": "Ler serviços, preços, garantia, termos e privacidade, e conferir se dá para falar com alguém da SOS antes de pedir.",
+    "locale": "pt-BR",
+    "geo": [-23.9608, -46.3336],
+    "device": {"name": "iPhone 15 Pro Max, Safari (WebKit)", "emulate": "iPhone 15 Pro Max", "theme": "light", "reduce_motion": true}
   }
 ]

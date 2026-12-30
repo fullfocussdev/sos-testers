@@ -632,6 +632,9 @@ jobs:
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           BLOCK_HOSTS: ${{ inputs.block_hosts }}
+          # SOS: nothing the testers do writes to the live API (only the anonymous form session)
+          BLOCK_POSTS: ${{ vars.BLOCK_POSTS || '/dev/' }}
+          ALLOW_POSTS: ${{ vars.ALLOW_POSTS || '/dev/sessao' }}
           # Repository variables, all optional (docs/ci.md): spending limit, loop limit, what turns the run red
           MAX_BUDGET_USD: ${{ vars.MAX_BUDGET_USD }}
           LOOP_LIMIT: ${{ vars.LOOP_LIMIT }}

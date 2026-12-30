@@ -136,6 +136,12 @@ class Browser:
             )
         self.browser = getattr(pw, self.engine).launch(headless=True)
         self.context = self.browser.new_context(**opts)
+        # SOS: production site. Writes to its API (WhatsApp codes, orders, sign-ups) never leave the
+        # browser; only the anonymous form session is allowed. BLOCK_POSTS = path prefixes, ALLOW_POSTS = exact paths.
+        self.block_posts = env.get("BLOCK_POSTS", "").split()
+        self.allow_posts = set(env.get("ALLOW_POSTS", "").split())
+        if self.block_posts:
+            self.context.route("**/*", self._guard_post)
         if self.hosts:
             blocked = lambda url: host_blocked(url, self.hosts)  # noqa: E731
             self.context.route(blocked, self._block)
@@ -164,6 +170,21 @@ class Browser:
         out = [t + (f" (and {n} more like it)" if n else "") for t, n in self.events.values()]
         self.events = {}
         return out
+
+    def _guard_post(self, route):
+        req = route.request
+        path = urlsplit(req.url).path
+        if req.method != "GET" and req.method != "HEAD" and path not in self.allow_posts and any(
+            path.startswith(p) for p in self.block_posts
+        ):
+            self.note(f"test guard: {req.method} {path} was not sent (writes to the live site are blocked)")
+            route.fulfill(
+                status=503,
+                content_type="application/json; charset=utf-8",
+                body='{"message": "Envio bloqueado no ambiente de teste."}',
+            )
+            return
+        route.fallback()
 
     def _block(self, route):
         if route.request.is_navigation_request():
